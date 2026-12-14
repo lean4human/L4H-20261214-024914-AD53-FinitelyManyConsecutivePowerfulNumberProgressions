@@ -19,3 +19,29 @@ The portal freezes the statement below and registers the exact [Lean target](../
 ## Definitions and assumptions
 
     A positive integer $n$ is powerful if $p^2\mid n$ for every prime $p$ dividing $n$. This includes $1$.
+
+## Source attribution
+
+Authors: Paul Erdős
+
+Location: Printed p. 33, last sentence of the first full paragraph, beginning “Incidentally”.
+
+Paul Erdős posed the finiteness question in the cited proceedings. The Formal Conjectures authors recorded a Lean statement at the cited revision.
+
+Previous manuscript commit: `0fe7ff8a36f10ad17010315adffd6664db4fb853`
+
+## 中文题名
+
+连续强幂数构成的三项等差数列是否有限（Erdős 第 938 题）
+
+## 中文题面
+
+将所有强幂数从小到大排列为 $u_1<u_2<\cdots$。是否只有有限个下标 $i\ge 2$，使得相邻三项 $u_{i-1},u_i,u_{i+1}$ 成等差数列，即 $2u_i=u_{i+1}+u_{i-1}$？
+
+## 中文假设
+
+若正整数 $n$ 的每个素因子 $p$ 都满足 $p^2\mid n$，则称 $n$ 为强幂数。$1$ 也是强幂数。
+
+## 中文来源说明
+
+Paul Erdős，《连续整数的数论性质及相关问题的若干问题和结果》，《Congressus Numerantium》第十六卷（1976 年），第 25 至 44 页。印本第 33 页，第一个完整段落末句，以“Incidentally”开头。
