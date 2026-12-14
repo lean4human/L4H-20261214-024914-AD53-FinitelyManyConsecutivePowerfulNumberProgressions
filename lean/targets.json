@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-024914-AD53-FinitelyManyConsecutivePowerfulNumberProgressions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1206e7e760690cfc9329ff690e62d9af0ebb9a9744b384b0dfd18fa24a46720d",
+      "source": {
+        "revision": "0fe7ff8a36f10ad17010315adffd6664db4fb853",
+        "path": "README.md",
+        "sha256": "bd32ae7bf035e442bc519cb2d88d862a78ee759b68b3f9925273982c21617468",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 33, last sentence of the first full paragraph, beginning “Incidentally”.",
+        "prior_credit": "Paul Erdős posed the finiteness question in the cited proceedings. The Formal Conjectures authors recorded a Lean statement at the cited revision."
+      },
+      "reading": {
+        "en": {
+          "statement": "List all powerful numbers in increasing order as $u_1<u_2<\\cdots$. Are there only finitely many indices $i\\ge 2$ for which the consecutive terms $u_{i-1},u_i,u_{i+1}$ form an arithmetic progression, satisfying $2u_i=u_{i+1}+u_{i-1}$?",
+          "title": "Erdős Problem 938 on the Finiteness of Three-Term Arithmetic Progressions of Consecutive Powerful Numbers",
+          "value": "The target asks whether equal successive gaps occur only finitely often in the ordered sequence of powerful numbers. It specifies the entire sequence and gives one index for each occurrence."
+        },
+        "zh": {
+          "statement": "将所有强幂数从小到大排列为 $u_1<u_2<\\cdots$。是否只有有限个下标 $i\\ge 2$，使得相邻三项 $u_{i-1},u_i,u_{i+1}$ 成等差数列，即 $2u_i=u_{i+1}+u_{i-1}$？",
+          "title": "连续强幂数构成的三项等差数列是否有限（Erdős 第 938 题）",
+          "value": "这项形式化明确了强幂数列中相邻两个间距相等的情形，并用一个下标对应每一次出现，从而精确表达有限性问题。"
+        }
+      }
+    }
+  }
 }
