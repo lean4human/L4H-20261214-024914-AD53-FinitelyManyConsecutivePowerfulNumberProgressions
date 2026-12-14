@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1206e7e760690cfc9329ff690e62d9af0ebb9a9744b384b0dfd18fa24a46720d",
-      "source": {
-        "revision": "2c51fe0194cafbd485d0d3e5b4c6ccdb122066a9",
-        "path": "README.md",
-        "sha256": "ad92f6f38dc5e329be7312a99bbc76a3b56a38b845c92ba4d1530d79990268bd",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 33, last sentence of the first full paragraph, beginning “Incidentally”.",
-        "prior_credit": "Paul Erdős posed the finiteness question in the cited proceedings. The Formal Conjectures authors recorded a Lean statement at the cited revision."
-      },
       "reading": {
         "en": {
           "statement": "List all powerful numbers in increasing order as $u_1<u_2<\\cdots$. Are there only finitely many indices $i\\ge 2$ for which the consecutive terms $u_{i-1},u_i,u_{i+1}$ form an arithmetic progression, satisfying $2u_i=u_{i+1}+u_{i-1}$?",
@@ -35,7 +23,43 @@
           "title": "连续强幂数构成的三项等差数列是否有限（Erdős 第 938 题）",
           "value": "这项形式化明确了强幂数列中相邻两个间距相等的情形，并用一个下标对应每一次出现，从而精确表达有限性问题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "一因无素因子而入列，零因正性排除。Lean 首窗为一、四、八。上游 Nat.Powerful 包含零，故其首窗为零、一、四，间距分别是一和三。",
+        "correspondence": {
+          "conclusion": "对满足二倍中项等式的起始下标集合断言有限。证明该命题给出有限次出现，证明其否定给出无穷多次出现。",
+          "correspondence": "用 U 表示 Lean 的枚举，U(j) 对应原文 u_{j+1}。取 i=k+2，则前、中、后三项分别是 U(k)、U(k+1)、U(k+2)，从而两版的解集一一对应。",
+          "definitions": "每个正整数 n 须对其全部素因子 p 满足平方整除。正平方构成无限子集，所以 Mathlib 的 Nat.nth 在所有自然数下标上给出完整、严格递增的枚举。",
+          "hypotheses": "从完整序列取相邻三项。任意正公差都适用。印本同段前面的互素条件属于另一问题，印本第 31 页中相差一的 Pell 构造只覆盖成对的强幂数。",
+          "reviewer": "site-review-w6wHDZnIXFBXLATkPGtvSmxn9NfIvidQxtu7V19j1F8",
+          "scope": "冻结目标覆盖 1976 年原问的完整范围。Formal Conjectures 固定版本记录等价命题。Van Doorn 的固定预印本研究无穷多个强幂数等差三元组及相邻实例，未给出对原问的完整解答。",
+          "source_statement": "Paul Erdős 的论文印本第 33 页（PDF 第 9 页）第一个完整段落末句询问相邻强幂数的二倍中项等式是否只有有限个解。印本第 31 页给出递增序列与 r 次强幂数定义。"
+        },
+        "dependencies": "冻结文件仅导入 Mathlib。Nat.nth 在无限谓词上的值域和严格单调性给出完整升序枚举，Set.Finite 表达最终结论。源审核以静态数学对应为依据，正式 Lean 展开和证明状态由服务端回执决定。",
+        "domains": "n 和 p 均为自然数，n 必须为正，p 必须为整除 n 的素数才触发平方整除要求。起点 k 遍历所有自然数，对应印本一基中项 i 从二起。",
+        "evidence": {
+          "audit_sha256": "4d67674150792475e4cf324156dbd78f53300cc058ab3992b5c6db881549c359",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a9a030328ee2fa7aae6f34c858cc93ae2967414d3918e76f4e4b16d205568acc"
+        },
+        "nonvacuity": "正平方数提供无限个枚举成员。1728、1764、1800 是实际相邻等差窗口，首个窗口一、四、八则不满足等式。",
+        "preparer": "site-publication-2c51fe0194cafbd485d0d3e5b4c6ccdb122066a9",
+        "reviewer": "site-review-w6wHDZnIXFBXLATkPGtvSmxn9NfIvidQxtu7V19j1F8",
+        "source_sha256": "ad92f6f38dc5e329be7312a99bbc76a3b56a38b845c92ba4d1530d79990268bd",
+        "target_digest": "1206e7e760690cfc9329ff690e62d9af0ebb9a9744b384b0dfd18fa24a46720d"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 33, last sentence of the first full paragraph, beginning “Incidentally”.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the finiteness question in the cited proceedings. The Formal Conjectures authors recorded a Lean statement at the cited revision.",
+        "revision": "2c51fe0194cafbd485d0d3e5b4c6ccdb122066a9",
+        "sha256": "ad92f6f38dc5e329be7312a99bbc76a3b56a38b845c92ba4d1530d79990268bd"
+      },
+      "state": "ready",
+      "target_digest": "1206e7e760690cfc9329ff690e62d9af0ebb9a9744b384b0dfd18fa24a46720d"
     }
   }
 }
