@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A positive integer $n$ is powerful if $p^2\\mid n$ for every prime $p$ dividing $n$. This includes $1$.",
+      "id": "en-powerful",
+      "lean_fragment": "let powerful : ℕ → Prop := fun n =>\n  0 < n ∧ ∀ p : ℕ, Nat.Prime p → p ∣ n → p ^ 2 ∣ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若正整数 $n$ 的每个素因子 $p$ 都满足 $p^2\\mid n$，则称 $n$ 为强幂数。$1$ 也是强幂数。",
+      "id": "zh-powerful",
+      "lean_fragment": "let powerful : ℕ → Prop := fun n =>\n  0 < n ∧ ∀ p : ℕ, Nat.Prime p → p ∣ n → p ^ 2 ∣ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List all powerful numbers in increasing order as $u_1<u_2<\\cdots$.",
+      "id": "en-enumeration",
+      "lean_fragment": "let u := Nat.nth powerful",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "将所有强幂数从小到大排列为 $u_1<u_2<\\cdots$。",
+      "id": "zh-enumeration",
+      "lean_fragment": "let u := Nat.nth powerful",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the consecutive terms $u_{i-1},u_i,u_{i+1}$ form an arithmetic progression, satisfying $2u_i=u_{i+1}+u_{i-1}$",
+      "id": "en-adjacency",
+      "lean_fragment": "2 * u (k + 1) = u (k + 2) + u k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "相邻三项 $u_{i-1},u_i,u_{i+1}$ 成等差数列，即 $2u_i=u_{i+1}+u_{i-1}$",
+      "id": "zh-adjacency",
+      "lean_fragment": "2 * u (k + 1) = u (k + 2) + u k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there only finitely many indices $i\\ge 2$ for which the consecutive terms $u_{i-1},u_i,u_{i+1}$ form an arithmetic progression, satisfying $2u_i=u_{i+1}+u_{i-1}$?",
+      "id": "en-finiteness",
+      "lean_fragment": "({k : ℕ | 2 * u (k + 1) = u (k + 2) + u k} : Set ℕ).Finite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否只有有限个下标 $i\\ge 2$，使得相邻三项 $u_{i-1},u_i,u_{i+1}$ 成等差数列，即 $2u_i=u_{i+1}+u_{i-1}$？",
+      "id": "zh-finiteness",
+      "lean_fragment": "({k : ℕ | 2 * u (k + 1) = u (k + 2) + u k} : Set ℕ).Finite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2c51fe0194cafbd485d0d3e5b4c6ccdb122066a9",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target enumerates all positive powerful numbers and counts the starting indices of adjacent triples with equal gaps. A proof establishes finiteness and a disproof establishes infinitely many occurrences.",
+      "credit": "Paul Erdős posed the question in the 1976 Congressus Numerantium proceedings. Thomas Bloom catalogued it as problem 938. The Formal Conjectures authors recorded an equivalent Lean statement. Wouter van Doorn studied related progressions and tabulated examples of consecutive triples.",
+      "motivation": "Consecutive gaps in the ordered sequence of powerful numbers can coincide. Erdős asked whether this happens only finitely many times.",
+      "statement": "List all powerful numbers in increasing order as $u_1<u_2<\\cdots$. Are there only finitely many indices $i\\ge 2$ for which the consecutive terms $u_{i-1},u_i,u_{i+1}$ form an arithmetic progression, satisfying $2u_i=u_{i+1}+u_{i-1}$?",
+      "title": "Erdős Problem 938 on the Finiteness of Three-Term Arithmetic Progressions of Consecutive Powerful Numbers"
+    },
+    "zh": {
+      "contribution": "本站目标按升序枚举所有正强幂数，用窗口起始下标记录相邻三个强幂数成等差的每次出现。目标的证明给出有限性，目标的否证给出无穷多次出现。",
+      "credit": "Paul Erdős 在 1976 年的会议论文集中提出此问，Thomas Bloom 将它编为第 938 题。Formal Conjectures 作者组记录了等价的 Lean 命题。Wouter van Doorn 研究了相关数列并列出相邻三项的实例。",
+      "motivation": "从小到大排列强幂数时，相邻的两个间距有时相等。Erdős 询问这样的情形是否只出现有限次。",
+      "statement": "将所有强幂数从小到大排列为 $u_1<u_2<\\cdots$。是否只有有限个下标 $i\\ge 2$，使得相邻三项 $u_{i-1},u_i,u_{i+1}$ 成等差数列，即 $2u_i=u_{i+1}+u_{i-1}$？",
+      "title": "连续强幂数构成的三项等差数列是否有限（Erdős 第 938 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-024914-AD53-FinitelyManyConsecutivePowerfulNumberProgressions",
+  "review_scope": {
+    "boundary_cases": "一因无素因子而入列，零因正性排除。Lean 首窗为一、四、八。上游 Nat.Powerful 包含零，故其首窗为零、一、四，间距分别是一和三。",
+    "correspondence": {
+      "conclusion": "对满足二倍中项等式的起始下标集合断言有限。证明该命题给出有限次出现，证明其否定给出无穷多次出现。",
+      "correspondence": "用 U 表示 Lean 的枚举，U(j) 对应原文 u_{j+1}。取 i=k+2，则前、中、后三项分别是 U(k)、U(k+1)、U(k+2)，从而两版的解集一一对应。",
+      "definitions": "每个正整数 n 须对其全部素因子 p 满足平方整除。正平方构成无限子集，所以 Mathlib 的 Nat.nth 在所有自然数下标上给出完整、严格递增的枚举。",
+      "hypotheses": "从完整序列取相邻三项。任意正公差都适用。印本同段前面的互素条件属于另一问题，印本第 31 页中相差一的 Pell 构造只覆盖成对的强幂数。",
+      "reviewer": "site-review-w6wHDZnIXFBXLATkPGtvSmxn9NfIvidQxtu7V19j1F8",
+      "scope": "冻结目标覆盖 1976 年原问的完整范围。Formal Conjectures 固定版本记录等价命题。Van Doorn 的固定预印本研究无穷多个强幂数等差三元组及相邻实例，未给出对原问的完整解答。",
+      "source_statement": "Paul Erdős 的论文印本第 33 页（PDF 第 9 页）第一个完整段落末句询问相邻强幂数的二倍中项等式是否只有有限个解。印本第 31 页给出递增序列与 r 次强幂数定义。"
+    },
+    "dependencies": "冻结文件仅导入 Mathlib。Nat.nth 在无限谓词上的值域和严格单调性给出完整升序枚举，Set.Finite 表达最终结论。源审核以静态数学对应为依据，正式 Lean 展开和证明状态由服务端回执决定。",
+    "domains": "n 和 p 均为自然数，n 必须为正，p 必须为整除 n 的素数才触发平方整除要求。起点 k 遍历所有自然数，对应印本一基中项 i 从二起。",
+    "nonvacuity": "正平方数提供无限个枚举成员。1728、1764、1800 是实际相邻等差窗口，首个窗口一、四、八则不满足等式。",
+    "preparer": "site-publication-2c51fe0194cafbd485d0d3e5b4c6ccdb122066a9",
+    "reviewer": "site-review-w6wHDZnIXFBXLATkPGtvSmxn9NfIvidQxtu7V19j1F8",
+    "source_sha256": "ad92f6f38dc5e329be7312a99bbc76a3b56a38b845c92ba4d1530d79990268bd",
+    "target_digest": "1206e7e760690cfc9329ff690e62d9af0ebb9a9744b384b0dfd18fa24a46720d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 33, last sentence of the first full paragraph, beginning “Incidentally”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the finiteness question in the cited proceedings. The Formal Conjectures authors recorded a Lean statement at the cited revision.",
+    "revision": "2c51fe0194cafbd485d0d3e5b4c6ccdb122066a9",
+    "sha256": "ad92f6f38dc5e329be7312a99bbc76a3b56a38b845c92ba4d1530d79990268bd"
+  },
+  "source_digest": "ad92f6f38dc5e329be7312a99bbc76a3b56a38b845c92ba4d1530d79990268bd",
+  "sources": {
+    "README.md": {
+      "sha256": "ad92f6f38dc5e329be7312a99bbc76a3b56a38b845c92ba4d1530d79990268bd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet powerful : ℕ → Prop := fun n =>\n  0 < n ∧ ∀ p : ℕ, Nat.Prime p → p ∣ n → p ^ 2 ∣ n\nlet u := Nat.nth powerful\n({k : ℕ | 2 * u (k + 1) = u (k + 2) + u k} : Set ℕ).Finite\n)\n",
+    "state": "preparing",
+    "target_digest": "1206e7e760690cfc9329ff690e62d9af0ebb9a9744b384b0dfd18fa24a46720d"
+  },
+  "target_id": "proposition"
+}
